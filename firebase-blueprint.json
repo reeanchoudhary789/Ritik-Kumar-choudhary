@@ -1,0 +1,327 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile in the application",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name"
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "User avatar URL"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin", "client"],
+          "description": "User access role"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Account creation timestamp"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin whitelist record",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Admin email address"
+        },
+        "role": {
+          "type": "string",
+          "description": "Role type, typically owner or admin"
+        },
+        "addedAt": {
+          "type": "string",
+          "description": "Timestamp when admin was added"
+        }
+      },
+      "required": ["email", "role"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Configurable portfolio settings including DP, hero, and contact info",
+      "type": "object",
+      "properties": {
+        "avatarUrl": {
+          "type": "string",
+          "description": "Official owner avatar and profile picture DP URL"
+        },
+        "name": {
+          "type": "string",
+          "description": "Owner name"
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Owner professional tagline"
+        },
+        "bio": {
+          "type": "string",
+          "description": "Owner biography and story"
+        },
+        "email": {
+          "type": "string",
+          "description": "Public contact email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone / WhatsApp number"
+        },
+        "whatsappLink": {
+          "type": "string",
+          "description": "Direct WhatsApp chat link"
+        },
+        "location": {
+          "type": "string",
+          "description": "Owner location"
+        },
+        "introVideoUrl": {
+          "type": "string",
+          "description": "URL of the showcased intro showreel video"
+        },
+        "introVideoTitle": {
+          "type": "string",
+          "description": "Title of the intro video"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp of last modification"
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "UID of admin who updated"
+        }
+      },
+      "required": ["avatarUrl", "name", "email", "updatedAt"]
+    },
+    "PortfolioVideo": {
+      "title": "PortfolioVideo",
+      "description": "Portfolio video item managed by admin",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Video project title"
+        },
+        "category": {
+          "type": "string",
+          "description": "Video category e.g. Reels, YouTube, Commercial, Color Grade"
+        },
+        "videoUrl": {
+          "type": "string",
+          "description": "Direct MP4 URL, YouTube Embed, Drive or Vimeo link"
+        },
+        "thumbnail": {
+          "type": "string",
+          "description": "Video cover thumbnail image URL"
+        },
+        "client": {
+          "type": "string",
+          "description": "Client name or channel"
+        },
+        "views": {
+          "type": "string",
+          "description": "Views or engagement count achieved"
+        },
+        "duration": {
+          "type": "string",
+          "description": "Video run duration e.g. 0:45 or 8:30"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed editing notes and software used"
+        },
+        "tags": {
+          "type": "string",
+          "description": "Comma-separated search tags"
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "Whether video is highlighted on front page"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when added"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when last modified"
+        }
+      },
+      "required": ["title", "category", "videoUrl", "createdAt"]
+    },
+    "UserReview": {
+      "title": "UserReview",
+      "description": "Testimonial submitted by verified users or added by admin",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Author UID"
+        },
+        "name": {
+          "type": "string",
+          "description": "Reviewer name"
+        },
+        "role": {
+          "type": "string",
+          "description": "Reviewer title / channel"
+        },
+        "companyOrChannel": {
+          "type": "string",
+          "description": "Brand or channel name"
+        },
+        "avatar": {
+          "type": "string",
+          "description": "Reviewer avatar"
+        },
+        "text": {
+          "type": "string",
+          "description": "Review text content"
+        },
+        "rating": {
+          "type": "number",
+          "description": "Rating score from 1 to 5"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["approved", "pending"],
+          "description": "Moderation status"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp"
+        }
+      },
+      "required": ["name", "text", "rating", "createdAt"]
+    },
+    "ProjectInquiry": {
+      "title": "ProjectInquiry",
+      "description": "Client project brief sent through contact form",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Sender UID if authenticated"
+        },
+        "name": {
+          "type": "string",
+          "description": "Sender client name"
+        },
+        "email": {
+          "type": "string",
+          "description": "Sender contact email"
+        },
+        "service": {
+          "type": "string",
+          "description": "Requested video editing service"
+        },
+        "budget": {
+          "type": "string",
+          "description": "Estimated budget tier"
+        },
+        "message": {
+          "type": "string",
+          "description": "Project brief and footage links"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "contacted", "archived"],
+          "description": "Inquiry handling status"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp"
+        }
+      },
+      "required": ["name", "email", "service", "message", "createdAt"]
+    },
+    "UserBookmark": {
+      "title": "UserBookmark",
+      "description": "User saved favorite video bookmark",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID"
+        },
+        "videoId": {
+          "type": "string",
+          "description": "Target video ID"
+        },
+        "videoTitle": {
+          "type": "string",
+          "description": "Target video title"
+        },
+        "videoCategory": {
+          "type": "string",
+          "description": "Category of saved video"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Saved timestamp"
+        }
+      },
+      "required": ["userId", "videoId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/SiteSettings"
+      },
+      "description": "Global portfolio configuration documents (profile, introVideo)"
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminRecord"
+      },
+      "description": "Trusted admin whitelist records"
+    },
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "User profile collection"
+    },
+    "/portfolioVideos/{videoId}": {
+      "schema": {
+        "$ref": "#/entities/PortfolioVideo"
+      },
+      "description": "Portfolio videos and edits showcase collection"
+    },
+    "/reviews/{reviewId}": {
+      "schema": {
+        "$ref": "#/entities/UserReview"
+      },
+      "description": "Creator reviews and testimonials"
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": {
+        "$ref": "#/entities/ProjectInquiry"
+      },
+      "description": "Client project inquiries and messages"
+    },
+    "/bookmarks/{bookmarkId}": {
+      "schema": {
+        "$ref": "#/entities/UserBookmark"
+      },
+      "description": "User saved favorite portfolio videos"
+    }
+  }
+}
