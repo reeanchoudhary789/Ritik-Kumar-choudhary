@@ -83,6 +83,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setIsOwner(false);
       }
       setLoading(false);
+    }, (err) => {
+      console.warn('Auth state subscription error:', err);
+      setLoading(false);
     });
 
     return () => unsubscribe();
