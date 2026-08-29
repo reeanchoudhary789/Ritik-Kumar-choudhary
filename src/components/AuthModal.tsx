@@ -30,11 +30,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onOpenAdm
     setLoading(true);
     setError(null);
     try {
-      await signInWithGoogle();
-      onClose();
+      const signedIn = await signInWithGoogle();
+      if (signedIn) {
+        onClose();
+      }
     } catch (err: any) {
-      console.error(err);
-      setError(err?.message || 'Google Sign-In was cancelled or encountered an error.');
+      if (
+        err?.code === 'auth/popup-closed-by-user' ||
+        err?.code === 'auth/cancelled-popup-request'
+      ) {
+        // User closed or dismissed the popup voluntarily
+        return;
+      }
+      setError(err?.message || 'Google Sign-In encountered an issue. Please try again.');
     } finally {
       setLoading(false);
     }

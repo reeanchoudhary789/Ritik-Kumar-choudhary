@@ -30,7 +30,7 @@ interface AuthContextType {
   isAdmin: boolean;
   isOwner: boolean;
   loading: boolean;
-  signInWithGoogle: () => Promise<void>;
+  signInWithGoogle: () => Promise<boolean>;
   logout: () => Promise<void>;
 }
 
@@ -91,11 +91,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => unsubscribe();
   }, []);
 
-  const signInWithGoogle = async () => {
+  const signInWithGoogle = async (): Promise<boolean> => {
     try {
-      await signInWithPopup(auth, googleProvider);
-    } catch (error) {
-      console.error('Google Sign In Error:', error);
+      const result = await signInWithPopup(auth, googleProvider);
+      return !!result.user;
+    } catch (error: any) {
+      const errorCode = error?.code || '';
+      // Normal user actions when closing or dismissing the Google Auth popup
+      if (
+        errorCode === 'auth/popup-closed-by-user' ||
+        errorCode === 'auth/cancelled-popup-request'
+      ) {
+        console.info('Google Sign-In popup closed by user.');
+        return false;
+      }
+      if (errorCode === 'auth/popup-blocked') {
+        console.warn('Google Sign-In popup was blocked by the browser.');
+        throw new Error('Popup was blocked by your browser. Please allow popups for this site and try again.');
+      }
+      console.warn('Google Sign-In notice:', error?.message || error);
       throw error;
     }
   };
